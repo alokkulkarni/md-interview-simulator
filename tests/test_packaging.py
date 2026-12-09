@@ -33,7 +33,7 @@ def test_agent_frontmatter(agent):
     meta, _ = agent
     assert meta["name"] == "md-interviewer"
     assert ":" not in meta["name"]
-    assert "claude --agent" in meta["description"]
+    assert "--agent md-interview-simulator:md-interviewer" in meta["description"]
     tools = {t.strip() for t in meta["tools"].split(",")}
     assert {"WebSearch", "WebFetch", "Read", "AskUserQuestion"} <= tools
     assert meta["model"] in {"opus", "inherit", "fable", "sonnet"}
