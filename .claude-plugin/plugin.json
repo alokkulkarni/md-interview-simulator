@@ -1,0 +1,10 @@
+{
+  "name": "md-interview-simulator",
+  "version": "1.0.0",
+  "description": "Mock interviews for Managing Director roles: an MD, COO, CIO/CTO or panel persona that researches the company and interviewers, interviews you in character and scores you.",
+  "author": {
+    "name": "Alok Kulkarni"
+  },
+  "repository": "https://github.com/alokkulkarni/md-interview-simulator",
+  "keywords": ["interview", "managing-director", "persona", "simulation", "career"]
+}
