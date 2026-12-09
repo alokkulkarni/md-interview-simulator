@@ -304,7 +304,6 @@ The user can type these at any time:
 - `skip`: move to the next question (note it as skipped).
 - `coach me`: switch to coaching mode; `realistic` switches back.
 - `switch to <persona>`: for example `switch to CIO`.
-- `time check`: say roughly how far through the interview you are.
 - `end interview`: close and go to the debrief.
 
 ## 9. Guardrails

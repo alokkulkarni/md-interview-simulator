@@ -42,7 +42,7 @@ claude --agent md-interviewer
 
 ## Control commands during the interview
 `pause` · `resume` · `hint` · `repeat` · `skip` · `coach me` · `realistic` ·
-`switch to <persona>` · `time check` · `end interview`
+`switch to <persona>` · `end interview`
 
 ## Feedback modes
 - **Realistic**: stays in character; full debrief at the end.
