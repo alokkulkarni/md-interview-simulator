@@ -1,0 +1,14 @@
+{
+  "name": "alok-interview-prep",
+  "owner": {
+    "name": "Alok Kulkarni"
+  },
+  "plugins": [
+    {
+      "name": "md-interview-simulator",
+      "source": "./",
+      "description": "MD / COO / CIO interview persona agent with company and interviewer research, coaching and scored debrief.",
+      "version": "1.0.0"
+    }
+  ]
+}
