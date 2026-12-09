@@ -27,9 +27,10 @@ Save `skills/md-interview-simulator/SKILL.md` as a personal skill, then say
 /plugin marketplace add alokkulkarni/md-interview-simulator
 /plugin install md-interview-simulator@alok-interview-prep
 ```
-Then start an interactive session with the interviewer as the main agent:
+Then start an interactive session with the interviewer as the main agent, with Chrome on so it
+can read LinkedIn in your signed-in browser:
 ```bash
-claude --agent md-interview-simulator:md-interviewer
+claude --chrome --agent md-interview-simulator:md-interviewer
 ```
 It must run as the main agent: Claude Code subagents can't hold a dialogue with you. If it is
 dispatched as a subagent, it returns the intake questions and a prep pack instead.
@@ -37,8 +38,24 @@ dispatched as a subagent, it returns the intake questions and a prep pack instea
 ### In Claude Code (user-level, no plugin)
 ```bash
 cp agents/md-interviewer.md ~/.claude/agents/
-claude --agent md-interviewer
+claude --chrome --agent md-interviewer
 ```
+
+## How it reads LinkedIn
+It uses **Claude in Chrome**, i.e. your own Chrome, already signed in to LinkedIn, one profile at a
+time and read-only. If that isn't available, it falls back to the Claude desktop built-in browser.
+It never uses Playwright or headless scraping: those start signed out, would need your
+password or session cookies, and LinkedIn's terms prohibit automated scraping.
+
+- It warns you first that a signed-in visit can show in the interviewer's "Who viewed your
+  profile" (turn on LinkedIn private mode if you don't want that), and waits for your go-ahead.
+- If you give only a name, it finds the profile (LinkedIn people search or web search) and asks
+  you to confirm the match.
+- It reads the headline, About, the full experience page, Featured, Skills, up to 10 posts or
+  articles they wrote in the last 12 months, and recommendation themes. It never opens Contact
+  info or connection lists, and never connects, follows, messages or reacts.
+- If the browser route isn't available, it asks you to paste the profile or attach LinkedIn's
+  **Save to PDF**, then falls back to web search.
 
 ## Control commands during the interview
 `pause` · `resume` · `hint` · `repeat` · `skip` · `coach me` · `realistic` ·
