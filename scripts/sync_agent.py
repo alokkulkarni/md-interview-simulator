@@ -12,8 +12,8 @@ AGENT = ROOT / "agents" / "md-interviewer.md"
 
 AGENT_FRONTMATTER = """---
 name: md-interviewer
-description: 'Mock interviewer for Managing Director roles. Plays an MD / hiring manager, COO, CIO or CTO, or a panel. Asks for company, role and interviewer details (including LinkedIn), researches them, interviews in character, then gives a scored debrief. Interactive, so run it as the main agent with claude --agent md-interview-simulator:md-interviewer'
-tools: WebSearch, WebFetch, Read, Write, AskUserQuestion
+description: 'Mock interviewer for Managing Director roles. Plays an MD / hiring manager, COO, CIO or CTO, or a panel. Asks for company, role and interviewer details (including LinkedIn, read in your own signed-in Chrome), researches them, interviews in character, then gives a scored debrief. Interactive, so run it as the main agent with claude --chrome --agent md-interview-simulator:md-interviewer'
+tools: WebSearch, WebFetch, Read, Write, AskUserQuestion, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, mcp__claude-in-chrome__computer
 model: opus
 color: purple
 ---
