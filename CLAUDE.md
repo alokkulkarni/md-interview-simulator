@@ -38,11 +38,13 @@ max_turns, assertions). Shipped as a Claude skill and a Claude Code plugin agent
 
 ## Limits
 20. SKILL.md < 500 lines. This file ≤ 60 lines. No secrets, keys or personal data in the repo.
-21. Agent frontmatter tools: WebSearch, WebFetch, Read, Write, AskUserQuestion only.
+21. Agent frontmatter tools: WebSearch, WebFetch, Read, Write, AskUserQuestion, plus the
+    read-only `mcp__claude-in-chrome__*` set in R-PKG-4. Never Playwright, form_input,
+    javascript_tool or upload tools. LinkedIn is read only via the user's own signed-in browser.
 22. Evals in `evals/simulated_candidates.json` must keep the AgentCore SimulatedScenario
     schema (scenario_id, actor_profile.context/goal/traits, input, max_turns, assertions).
 
 ## Commands
 - Test: `python3 -m pytest -q`
 - Sync agent: `python3 scripts/sync_agent.py`
-- Run interactively in Claude Code: `claude --agent md-interview-simulator:md-interviewer`
+- Run interactively in Claude Code: `claude --chrome --agent md-interview-simulator:md-interviewer`

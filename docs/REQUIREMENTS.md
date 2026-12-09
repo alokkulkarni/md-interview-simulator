@@ -1,4 +1,7 @@
-# MD Interview Simulator — Requirements (FROZEN v1.0, 2026-12-09)
+# MD Interview Simulator — Requirements (FROZEN v1.1, 2026-12-09)
+
+v1.1: LinkedIn profiles are read in the user's own signed-in browser (R-RS-2, R-RS-3,
+R-RS-5, R-RS-6, G-7, R-PKG-4).
 
 Owner: Alok · Status: frozen for v1 build · Change via PR that updates this file first.
 
@@ -14,6 +17,10 @@ turn, and stops when its goal is met or a turn cap is reached.
 - R-PKG-2 Claude Code agent, runnable interactively as the main session agent
   (`claude --agent md-interview-simulator:md-interviewer`), distributed as a Claude Code plugin.
 - R-PKG-3 The skill body and the agent body are the same text (single source of truth).
+- R-PKG-4 The Claude Code agent may use the read-only Claude in Chrome tools
+  (`mcp__claude-in-chrome__*`: tab context/create/close, navigate, get_page_text, read_page,
+  find, computer for scrolling and expanders). It must not have form_input, javascript_tool,
+  file upload or any Playwright tools. Run with `claude --chrome --agent ...`.
 - Out of scope v1: AgentCore deployment of the interviewer (an AgentCore-format eval dataset
   is included for later use).
 
@@ -35,10 +42,20 @@ turn, and stops when its goal is met or a turn cap is reached.
   last-12-months news, regulatory matters, major programmes, competitors, values.
 - R-RS-2 If an interviewer name/LinkedIn URL is given, research that interviewer's **public
   professional** footprint (career history, expertise, talks, articles, posts, stated priorities).
-- R-RS-3 If LinkedIn cannot be read, fall back to web search; if identity is ambiguous, ask the
-  user to confirm or paste the profile text.
+  LinkedIn is read in the user's own signed-in browser via Claude in Chrome (first choice) or
+  the Claude desktop built-in browser (second). If only a name is given, find the profile with
+  LinkedIn people search in that browser or a web search, and confirm the match with the user.
+- R-RS-3 Fallback order when the browser route is unavailable or not signed in: (a) user pastes
+  the profile text or attaches LinkedIn's "Save to PDF" export; (b) web search of the public
+  footprint. If identity is ambiguous at any point, ask the user to confirm.
 - R-RS-4 Show the user a short company brief and one persona card per interviewer, with sources,
   then ask for go-ahead.
+- R-RS-5 Before opening any LinkedIn profile, tell the user that a signed-in view may show in the
+  interviewer's "Who viewed your profile" unless LinkedIn private mode is on, and get a go-ahead.
+- R-RS-6 Read only these profile parts: headline, About, Experience (incl. the full experience
+  page), Featured, Skills, recommendations received (themes only), and posts/articles the person
+  authored in the last 12 months (up to 10 most recent) from their activity page. Never open
+  Contact info, connections/followers lists, or reactions/comments on others' posts.
 
 ### Persona build (AgentCore actor-profile pattern)
 - R-PB-1 Build one actor profile per interviewer: `context`, `goal` (specific, decision-oriented),
@@ -84,6 +101,10 @@ turn, and stops when its goal is met or a turn cap is reached.
   (e.g. age, family plans, health, religion, nationality).
 - G-5 Never reveal the rubric/assertions during the interview.
 - G-6 Cite sources for company facts used in the brief; do not fabricate company facts.
+- G-7 LinkedIn reading is read-only and human-paced in the user's own session: no scraping
+  scripts, no Playwright or headless browsers, no cookie export, never sign in or enter
+  passwords for the user, no bulk reading (only interviewers the user names), and no
+  interaction (connect, follow, message, react, endorse). Close the tab when done.
 
 ## 5. Non-functional
 - NF-1 Works in claude.ai and Claude Code with the tools each offers (falls back to plain-text
