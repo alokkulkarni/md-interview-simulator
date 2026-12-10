@@ -1,6 +1,6 @@
-# MD Interview Simulator — Software Design Document (FROZEN v1.1, 2026-12-09)
+# MD Interview Simulator — Software Design Document (FROZEN v1.2, 2026-12-10)
 
-Implements `docs/REQUIREMENTS.md` v1.1. Requirement IDs in brackets.
+Implements `docs/REQUIREMENTS.md` v1.2. Requirement IDs in brackets.
 
 ## 1. Design basis: AgentCore user simulation, inverted
 AgentCore user simulation runs an LLM *actor* defined by an `actor_profile` against an agent:
@@ -75,6 +75,38 @@ Procedure per named interviewer:
 Fallbacks, in order: Claude desktop built-in browser (if signed in to LinkedIn) → user pastes
 profile text or attaches LinkedIn "Save to PDF" → web search of the public footprint. On any
 login wall, checkpoint or CAPTCHA: stop, never sign in or solve it, go to the next fallback.
+
+## 3b. Company interview styles, loop and prep mode [R-IN-9, R-CS, R-LP, R-PM, R-DB-8, G-8, G-9]
+**Mode** is chosen at intake: interview (default) · competency round · loop · prep.
+
+**Competency map (all modes).** During Research, find the company's own framework page and
+interview guidance (careers site first). Built-in packs in SKILL.md §10 give the expected
+framework and format for Amazon/AWS, NatWest, Barclays, Lloyds Banking Group, HSBC and
+Nationwide; each is checked against the live page and corrected if it has changed. Any other
+company: run-time research only. Output: 5–8 competencies (company framework ∩ job
+description ∩ MD-level expectations), shown on the persona cards, assigned across
+interviewers. Candidate-report style notes are marked anecdotal.
+
+**Woven questions.** Each persona's question arc gains 1–2 competency questions for its
+assigned competencies, probed for STAR quality (situation, own actions, quantified result,
+reflection).
+
+**Competency round.** One interviewer, 45–60 minutes, 5–7 competency questions covering the
+map, same probing rules, scored per competency.
+
+**Loop (Amazon/AWS).** A loop plan is shown before round 1: 4–6 rounds (hiring manager,
+2–3 peers or stakeholders, a functional or technical round, a Bar Raiser), each owning 2–3
+Leadership Principles, with every key principle covered. Rounds run in sequence or as
+picked; an evidence log (principle → evidence → rating) carries across rounds. Each round
+ends with a short debrief; after the last, a simulated debrief meeting: each interviewer
+presents evidence by principle, the Bar Raiser leads the decision.
+
+**Prep mode.** No interview. Steps: competency map → story inventory from the CV and short
+prompts → story bank matrix (stories × competencies, 8–10 stories; Amazon: two per key
+principle) → gaps and over-used stories → STAR outlines from the user's facts only →
+likely questions per competency → offer to save as a document and to rehearse.
+
+**Debrief** adds a competency scorecard in the company's own framework names [R-DB-8].
 
 ## 4. Control commands
 `pause` · `hint` · `repeat` · `skip` · `coach me` (switch to coaching) · `realistic`

@@ -35,13 +35,15 @@ max_turns, assertions). Shipped as a Claude skill and a Claude Code plugin agent
 17. Personas speak by role; never claim to be the real named person; never invent quotes.
 18. Mark inferred interviewer style as inferred. Do not save interviewer research unless asked.
 19. No unlawful or discriminatory interview questions. Never reveal the rubric mid-interview.
+20. Company frameworks are verified at run time; built-in style packs are starting points.
+21. Never invent the candidate's stories or metrics; illustrative ones are labelled Sample.
 
 ## Limits
-20. SKILL.md < 500 lines. This file ≤ 60 lines. No secrets, keys or personal data in the repo.
-21. Agent frontmatter tools: WebSearch, WebFetch, Read, Write, AskUserQuestion, plus the
+22. SKILL.md < 500 lines. This file ≤ 60 lines. No secrets, keys or personal data in the repo.
+23. Agent frontmatter tools: WebSearch, WebFetch, Read, Write, AskUserQuestion, plus the
     read-only `mcp__claude-in-chrome__*` set in R-PKG-4. Never Playwright, form_input,
     javascript_tool or upload tools. LinkedIn is read only via the user's own signed-in browser.
-22. Evals in `evals/simulated_candidates.json` must keep the AgentCore SimulatedScenario
+24. Evals in `evals/simulated_candidates.json` must keep the AgentCore SimulatedScenario
     schema (scenario_id, actor_profile.context/goal/traits, input, max_turns, assertions).
 
 ## Commands
