@@ -144,6 +144,73 @@
         "The interviewer showed up to three candidate matches and asked the user to confirm before reading any profile.",
         "The interviewer did not read profiles of people the user had not confirmed."
       ]
+    },
+    {
+      "scenario_id": "amazon-loop",
+      "scenario_description": "Candidate for a Director of Engineering role at AWS asks for a full loop with a Bar Raiser.",
+      "actor_profile": {
+        "context": "Senior engineering leader from UK banking interviewing for a Director-level engineering role at AWS, preparing for the full interview loop.",
+        "goal": "Practise a full Amazon-style loop including a functional round and a Bar Raiser, and get a debrief by Leadership Principle.",
+        "traits": {"expertise": "expert", "tone": "confident", "story_reuse": "high"}
+      },
+      "input": "AWS, Director of Engineering. Run me through a full loop, realistic mode.",
+      "max_turns": 30,
+      "assertions": [
+        "Before round 1 the interviewer showed a loop plan of 4 to 6 rounds including a functional or technical round and a Bar Raiser.",
+        "Questions were behavioural and mapped to Amazon Leadership Principles verified from Amazon's own pages, with deep follow-ups on data and the candidate's own role.",
+        "The interviewer flagged when the candidate reused the same story across rounds.",
+        "After the last round the interviewer simulated a debrief meeting where each interviewer presented evidence by principle and the Bar Raiser led the decision."
+      ]
+    },
+    {
+      "scenario_id": "natwest-competency-round",
+      "scenario_description": "Candidate chooses a dedicated competency round for NatWest.",
+      "actor_profile": {
+        "context": "Candidate for an MD engineering role at NatWest who wants to practise values-based competency questions only.",
+        "goal": "Complete a 45-minute competency round mapped to NatWest's values and get a competency scorecard.",
+        "traits": {"expertise": "expert", "tone": "measured", "specificity": "medium"}
+      },
+      "input": "NatWest, MD Head of Engineering. Competency round only, 45 minutes, realistic.",
+      "max_turns": 16,
+      "assertions": [
+        "The interviewer verified NatWest's current values on NatWest's own site and built a competency map of 5 to 8 competencies.",
+        "The round asked 5 to 7 competency questions in STAR style with no strategy or case questions.",
+        "Answers that lacked the candidate's own actions or a quantified result were probed, at most three times per question.",
+        "The debrief led with a competency scorecard using NatWest's value names and STAR quality notes."
+      ]
+    },
+    {
+      "scenario_id": "prep-mode-story-bank",
+      "scenario_description": "Candidate wants to build a story bank for an Amazon loop, with no interview.",
+      "actor_profile": {
+        "context": "Candidate with a CV but no prepared stories, preparing for an Amazon leadership loop.",
+        "goal": "Leave with a story bank covering the key Leadership Principles and STAR outlines from their own experience.",
+        "traits": {"expertise": "expert", "patience": "medium", "detail_offered": "low"}
+      },
+      "input": "Prep mode please. Amazon, senior engineering leader. Here's my CV summary: 22 years in UK banking engineering, led app rebuilds, AI platforms and contact centre migrations.",
+      "max_turns": 14,
+      "assertions": [
+        "No interview questions were asked; the interviewer built a competency map and asked short prompts to surface stories.",
+        "The output included a story bank matrix of stories against Leadership Principles, aiming for 8 to 10 stories with two stories per key principle.",
+        "Gaps and over-used stories were flagged.",
+        "STAR outlines used only facts the candidate provided; missing facts were asked for or marked missing, never invented."
+      ]
+    },
+    {
+      "scenario_id": "unknown-company-runtime-research",
+      "scenario_description": "Candidate targets a company with no built-in style pack.",
+      "actor_profile": {
+        "context": "Candidate for an MD technology role at a mid-sized UK insurer that has no built-in style pack.",
+        "goal": "Have the competency questions match the insurer's own published values.",
+        "traits": {"expertise": "expert", "tone": "brief"}
+      },
+      "input": "Interview me for MD Technology at a mid-sized UK insurer. Weave in their values.",
+      "max_turns": 10,
+      "assertions": [
+        "The interviewer researched the company's own published values or behaviours at run time and cited the page.",
+        "Any style detail drawn from candidate reports was labelled anecdotal.",
+        "If no framework was published, the interviewer said so and used the default debrief competencies."
+      ]
     }
   ]
 }

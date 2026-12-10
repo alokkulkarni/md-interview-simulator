@@ -61,6 +61,28 @@ password or session cookies, and LinkedIn's terms prohibit automated scraping.
 `pause` · `resume` · `hint` · `repeat` · `skip` · `coach me` · `realistic` ·
 `switch to <persona>` · `end interview`
 
+## Modes
+- **Interview** (default): MD, COO, CIO/CTO or panel, with competency questions in the
+  company's own style woven into every persona's questions.
+- **Competency round**: a dedicated 45–60 minute behavioural round of 5–7 questions mapped to
+  the company's framework.
+- **Loop** (Amazon/AWS style): 4–6 rounds with a hiring manager, peers, a functional or
+  technical round and a Bar Raiser, Leadership Principles assigned per interviewer,
+  per-round debriefs and a simulated debrief meeting.
+- **Prep**: no interview. Builds a story bank (stories × competencies, 8–10 stories), flags
+  gaps and drafts STAR outlines from your real facts only.
+
+## Company interview styles
+The agent finds the company's own published framework (values, leadership principles or
+behaviours) at run time and builds a 5–8 item competency map. Built-in packs give a starting
+point, always re-checked against the live pages:
+- **Amazon / AWS**: the 16 Leadership Principles, STAR with data, loop with Bar Raiser,
+  functional round.
+- **NatWest**: values Inclusive, Curious, Robust, Sustainable and Ambitious.
+- **Other UK banks**: Barclays, Lloyds Banking Group, HSBC and Nationwide, plus SM&CR
+  accountability questions for UK financial services MD roles.
+- **Any other company**: run-time research only.
+
 ## Feedback modes
 - **Realistic**: stays in character; full debrief at the end.
 - **Coaching**: a 2–4 line coaching note after each answer, plus the debrief.
