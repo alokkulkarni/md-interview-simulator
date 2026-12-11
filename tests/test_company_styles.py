@@ -1,27 +1,37 @@
-"""Company competency styles, competency round, Amazon loop and prep mode
+"""Company competency styles, competency round, leadership-principles loop and prep mode
 [R-IN-9, R-CS-1..5, R-LP-1..4, R-PM-1..4, R-DB-8, G-8, G-9]."""
 import pytest
 
 from test_protocol import section
 
-AMAZON_LPS = [
-    "Customer Obsession", "Ownership", "Invent and Simplify", "Are Right, A Lot",
-    "Learn and Be Curious", "Hire and Develop the Best", "Insist on the Highest Standards",
-    "Think Big", "Bias for Action", "Frugality", "Earn Trust", "Dive Deep",
-    "Have Backbone; Disagree and Commit", "Deliver Results",
-    "Strive to be Earth's Best Employer", "Success and Scale Bring Broad Responsibility",
-]
 NEW_SECTIONS = [
     "## 10. Company interview styles",
     "## 11. Competency round",
-    "## 12. Amazon / AWS loop",
     "## 13. Prep mode: story bank",
 ]
+NEUTRAL_PACKS = ("### Other UK banks", "### Any other company")
+
+
+def section_num(body, n):
+    """Section by number, so tests need not name any company."""
+    start = body.index(f"\n## {n}.") + 1
+    nxt = body.find("\n## ", start)
+    return body[start: nxt if nxt != -1 else None]
+
+
+def packs(styles):
+    """Map of '### ' pack heading -> pack text inside section 10."""
+    parts = styles.split("\n### ")[1:]
+    return {"### " + p.split("\n", 1)[0]: p for p in parts}
 
 
 @pytest.mark.parametrize("heading", NEW_SECTIONS)
 def test_new_sections_present(body, heading):
     assert heading in body
+
+
+def test_loop_section_present(body):
+    assert "loop" in section_num(body, 12).split("\n", 1)[0].lower()
 
 
 def test_intake_asks_for_mode(body):
@@ -39,10 +49,17 @@ def styles(body):
     return section(body, "## 10. Company interview styles")
 
 
-@pytest.mark.parametrize("pack", ["### Amazon / AWS", "### NatWest", "### Other UK banks",
-                                  "### Any other company"])
-def test_style_packs_present(styles, pack):
-    assert pack in styles
+def test_style_packs_present(styles):
+    found = packs(styles)
+    assert len(found) >= 4
+    for heading in NEUTRAL_PACKS:
+        assert heading in found
+
+
+def test_named_packs_have_framework_and_format(styles):
+    for heading, text in packs(styles).items():
+        if heading not in NEUTRAL_PACKS:
+            assert "**Framework**" in text and "**Format**" in text, heading
 
 
 def test_frameworks_verified_at_run_time(styles):
@@ -50,24 +67,22 @@ def test_frameworks_verified_at_run_time(styles):
     assert "verify" in low and "anecdotal" in low and "careers" in low
 
 
-@pytest.mark.parametrize("lp", AMAZON_LPS)
-def test_amazon_pack_lists_all_16_leadership_principles(styles, lp):
-    assert lp in styles, lp
+def test_principles_pack_lists_16_distinct_principles(styles):
+    marker = "16 Leadership Principles:"
+    assert marker in styles
+    block = styles.split(marker, 1)[1].split("- **Format**", 1)[0]
+    items = {i.strip().rstrip(".") for i in block.replace("\n", " ").split("·") if i.strip()}
+    assert len(items) == 16, sorted(items)
 
 
-def test_amazon_pack_format(styles):
+def test_loop_pack_format(styles):
     for item in ("STAR", "Bar Raiser", "loop", "functional"):
         assert item in styles, item
 
 
-@pytest.mark.parametrize("value", ["Inclusive", "Curious", "Robust", "Sustainable", "Ambitious"])
-def test_natwest_values(styles, value):
-    assert value in styles
-
-
-@pytest.mark.parametrize("item", ["Barclays", "Lloyds", "HSBC", "Nationwide", "SM&CR"])
-def test_uk_banks_pack(styles, item):
-    assert item in styles
+def test_uk_banks_pack(styles):
+    uk = packs(styles)["### Other UK banks"]
+    assert uk.count("\n- **") >= 4 and "SM&CR" in uk
 
 
 def test_woven_questions_and_star_probing(styles):
@@ -82,8 +97,8 @@ def test_competency_round(body):
         assert item in cr, item
 
 
-def test_amazon_loop(body):
-    loop = section(body, "## 12. Amazon / AWS loop")
+def test_loop_mode(body):
+    loop = section_num(body, 12)
     for item in ("4–6", "Bar Raiser", "2–3 Leadership Principles", "evidence log",
                  "debrief meeting", "loop plan", "another industry"):
         assert item in loop, item
@@ -109,5 +124,5 @@ def test_new_guardrails(body, rule):
 
 def test_evals_cover_new_modes(evals):
     ids = {s["scenario_id"] for s in evals["scenarios"]}
-    assert {"amazon-loop", "natwest-competency-round", "prep-mode-story-bank",
+    assert {"leadership-principles-loop", "uk-bank-competency-round", "prep-mode-story-bank",
             "unknown-company-runtime-research"} <= ids
