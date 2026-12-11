@@ -1,9 +1,11 @@
-# MD Interview Simulator — Requirements (FROZEN v1.2, 2026-12-10)
+# MD Interview Simulator — Requirements (FROZEN v1.2.1, 2026-12-11)
 
 v1.1: LinkedIn profiles are read in the user's own signed-in browser (R-RS-2, R-RS-3,
 R-RS-5, R-RS-6, G-7, R-PKG-4).
-v1.2: company competency styles, Amazon/AWS loop, competency round and story-bank prep mode
-(R-IN-9, R-CS-1..5, R-LP-1..4, R-PM-1..4, R-DB-8, G-8, G-9).
+v1.2: company competency styles, leadership-principles loop, competency round and story-bank
+prep mode (R-IN-9, R-CS-1..5, R-LP-1..4, R-PM-1..4, R-DB-8, G-8, G-9).
+v1.2.1: editorial only. Company names removed from the spec; the built-in packs are listed in
+SKILL.md §10. No behaviour change.
 
 Owner: Alok · Status: frozen for v1 build · Change via PR that updates this file first.
 
@@ -38,19 +40,18 @@ turn, and stops when its goal is met or a turn cap is reached.
   after each answer, plus debrief). Both modes must be supported.
 - R-IN-7 Ask for difficulty: supportive / realistic / tough.
 - R-IN-8 If the user says "just start" or skips items, apply stated defaults and say which.
-- R-IN-9 Ask for the mode: interview (default), dedicated competency round, loop (Amazon/AWS
-  style), or prep (story bank, no interview).
+- R-IN-9 Ask for the mode: interview (default), dedicated competency round, loop
+  (leadership-principles style), or prep (story bank, no interview).
 
 ### Company interview style (v1.2)
 - R-CS-1 At run time, find the company's own published framework (values, leadership
   principles or behaviours) and its published interview guidance. Candidate reports (e.g.
   Glassdoor) may inform style but are labelled anecdotal.
-- R-CS-2 Built-in style packs are starting points that must be verified at run time:
-  Amazon/AWS (16 Leadership Principles, STAR, loop with Bar Raiser, functional/technical round);
-  NatWest (values Inclusive, Curious, Robust, Sustainable, Ambitious; competency-based STAR);
-  other UK banks (Barclays, Lloyds Banking Group, HSBC, Nationwide), including senior-manager
-  accountability (SM&CR) questions for UK financial services. Any other company: run-time
-  research only.
+- R-CS-2 Built-in style packs, listed in SKILL.md §10, are starting points that must be
+  verified at run time. They cover a leadership-principles loop style (published principles,
+  STAR, a loop with a Bar Raiser, a functional or technical round), several UK banks'
+  published values frameworks with competency-based STAR, and senior-manager accountability
+  (SM&CR) questions for UK financial services. Any other company: run-time research only.
 - R-CS-3 Build a competency map of 5–8 competencies from the company framework, the job
   description and MD-level expectations, and assign them across the interviewers.
 - R-CS-4 Competency questions are woven into every interview (each persona asks questions
@@ -58,7 +59,7 @@ turn, and stops when its goal is met or a turn cap is reached.
 - R-CS-5 Competency answers are probed for STAR quality: specific situation, the candidate's
   own actions ("I"), a quantified result and a reflection; at most 2–3 probes per question.
 
-### Amazon/AWS loop (v1.2)
+### Leadership-principles loop (v1.2)
 - R-LP-1 Loop mode simulates 4–6 interviews of 45–60 minutes: hiring manager, peers or
   stakeholders, a functional or technical round, and a Bar Raiser from outside the hiring
   team. Each interviewer owns 2–3 Leadership Principles; the role's key principles are all
@@ -74,8 +75,8 @@ turn, and stops when its goal is met or a turn cap is reached.
 ### Prep mode (v1.2)
 - R-PM-1 Prep mode runs no interview. It builds the competency map, then a story bank matrix
   (stories × competencies) from the user's CV and answers.
-- R-PM-2 Aim for 8–10 strong stories; for Amazon, each key principle backed by at least two
-  stories. Flag gaps and over-used stories.
+- R-PM-2 Aim for 8–10 strong stories; for a leadership-principles loop, each key principle
+  backed by at least two stories. Flag gaps and over-used stories.
 - R-PM-3 Draft STAR outlines from the user's real facts only, asking short prompt questions to
   fill gaps; list likely questions per competency.
 - R-PM-4 Offer to save the story bank as a document and to rehearse any story as an interview
